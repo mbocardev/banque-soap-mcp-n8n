@@ -1,0 +1,68 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (reservation(); as reservationRef) {
+      <div>
+        <h2 data-cy="reservationDetailsHeading"><span jhiTranslate="esmtReservationApp.reservation.detail.title">Reservation</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ reservationRef.id }}</span>
+          </dd>
+          <dt>
+            <span [ngbTooltip]="'esmtReservationApp.reservation.help.jour' | translate" jhiTranslate="esmtReservationApp.reservation.jour"
+              >Jour</span
+            >
+          </dt>
+          <dd>
+            <span>{{ reservationRef.jour | formatMediumDate }}</span>
+          </dd>
+          <dt>
+            <span [ngbTooltip]="'esmtReservationApp.reservation.help.email' | translate" jhiTranslate="esmtReservationApp.reservation.email"
+              >Email</span
+            >
+          </dt>
+          <dd>
+            <span>{{ reservationRef.email }}</span>
+          </dd>
+          <dt>
+            <span
+              [ngbTooltip]="'esmtReservationApp.reservation.help.dateCreation' | translate"
+              jhiTranslate="esmtReservationApp.reservation.dateCreation"
+              >Date Creation</span
+            >
+          </dt>
+          <dd>
+            <span>{{ reservationRef.dateCreation | formatMediumDatetime }}</span>
+          </dd>
+          <dt><span jhiTranslate="esmtReservationApp.reservation.salle">Salle</span></dt>
+          <dd>
+            @if (reservation()!.salle) {
+              <div>
+                <a [routerLink]="['/salle', reservation()!.salle?.id, 'view']">{{ reservationRef.salle?.code }}</a>
+              </div>
+            }
+          </dd>
+          <dt><span jhiTranslate="esmtReservationApp.reservation.utilisateur">Utilisateur</span></dt>
+          <dd>
+            <span>{{ reservationRef.utilisateur?.login }}</span>
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/reservation', reservationRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

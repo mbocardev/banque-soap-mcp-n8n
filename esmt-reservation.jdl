@@ -1,0 +1,65 @@
+/*
+ * JDL – Réservation de salles de classe ESMT
+ * Générer avec : jhipster jdl esmt-reservation.jdl
+ */
+
+application {
+  config {
+    baseName esmtReservation
+    applicationType monolith
+    packageName sn.esmt.reservation
+    authenticationType jwt
+    buildTool maven
+    databaseType sql
+    devDatabaseType h2Disk
+    prodDatabaseType postgresql
+    clientFramework angular
+    nativeLanguage fr
+    languages [fr, en]
+    enableTranslation true
+    serverPort 8080
+  }
+  entities *
+}
+
+/** Type de salle */
+enum TypeSalle {
+  COURS,
+  TP,
+  AMPHI,
+  REUNION
+}
+
+/** Salle de classe de l'ESMT */
+entity Salle {
+  code String required unique maxlength(20)
+  nom String required maxlength(100)
+  batiment String maxlength(50)
+  capacite Integer min(1)
+  type TypeSalle
+  /** Statut piloté par le bouton toggle Réservé / Non réservé */
+  reservee Boolean required
+}
+
+/** Détail d'une réservation : le jour et la personne qui a réservé */
+entity Reservation {
+  /** Jour réservé */
+  jour LocalDate required
+  /** Email saisi : doit correspondre à l'email d'un utilisateur existant */
+  email String required pattern(/^[^@\s]+@[^@\s]+\.[^@\s]+$/)
+  /** Horodatage de la réservation */
+  dateCreation Instant
+}
+
+relationship ManyToOne {
+  /** Salle concernée par la réservation */
+  Reservation{salle(code) required} to Salle{reservations}
+  /** Personne qui a réservé (résolue à partir de l'email) */
+  Reservation{utilisateur(login)} to User with builtInEntity
+}
+
+dto * with mapstruct
+service * with serviceImpl
+paginate Salle with pagination
+paginate Reservation with infinite-scroll
+filter Reservation, Salle

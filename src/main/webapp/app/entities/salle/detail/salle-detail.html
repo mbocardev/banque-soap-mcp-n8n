@@ -1,0 +1,60 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    @if (salle(); as salleRef) {
+      <div>
+        <h2 data-cy="salleDetailsHeading"><span jhiTranslate="esmtReservationApp.salle.detail.title">Salle</span></h2>
+
+        <hr />
+
+        <jhi-alert-error />
+
+        <jhi-alert />
+
+        <dl class="row-md jh-entity-details">
+          <dt><span jhiTranslate="global.field.id">ID</span></dt>
+          <dd>
+            <span>{{ salleRef.id }}</span>
+          </dd>
+          <dt><span jhiTranslate="esmtReservationApp.salle.code">Code</span></dt>
+          <dd>
+            <span>{{ salleRef.code }}</span>
+          </dd>
+          <dt><span jhiTranslate="esmtReservationApp.salle.nom">Nom</span></dt>
+          <dd>
+            <span>{{ salleRef.nom }}</span>
+          </dd>
+          <dt><span jhiTranslate="esmtReservationApp.salle.batiment">Batiment</span></dt>
+          <dd>
+            <span>{{ salleRef.batiment }}</span>
+          </dd>
+          <dt><span jhiTranslate="esmtReservationApp.salle.capacite">Capacite</span></dt>
+          <dd>
+            <span>{{ salleRef.capacite }}</span>
+          </dd>
+          <dt><span jhiTranslate="esmtReservationApp.salle.type">Type</span></dt>
+          <dd>
+            <span [jhiTranslate]="'esmtReservationApp.TypeSalle.' + (salleRef.type ?? 'null')">{{
+              { null: '', COURS: 'COURS', TP: 'TP', AMPHI: 'AMPHI', REUNION: 'REUNION' }[salleRef.type ?? 'null']
+            }}</span>
+          </dd>
+          <dt>
+            <span [ngbTooltip]="'esmtReservationApp.salle.help.reservee' | translate" jhiTranslate="esmtReservationApp.salle.reservee"
+              >Reservee</span
+            >
+          </dt>
+          <dd>
+            <span>{{ salleRef.reservee }}</span>
+          </dd>
+        </dl>
+
+        <button type="button" (click)="previousState()" class="btn btn-info" data-cy="entityDetailsBackButton">
+          <fa-icon icon="arrow-left" />&nbsp;<span jhiTranslate="entity.action.back">Retour</span>
+        </button>
+
+        <button type="button" [routerLink]="['/salle', salleRef.id, 'edit']" class="btn btn-primary">
+          <fa-icon icon="pencil-alt" />&nbsp;<span jhiTranslate="entity.action.edit">Editer</span>
+        </button>
+      </div>
+    }
+  </div>
+</div>

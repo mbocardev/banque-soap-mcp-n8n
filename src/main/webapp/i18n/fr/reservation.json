@@ -1,0 +1,33 @@
+{
+  "esmtReservationApp": {
+    "reservation": {
+      "home": {
+        "title": "Reservations",
+        "refreshListLabel": "Actualiser la liste",
+        "createLabel": "Créer un nouveau Reservation",
+        "createOrEditLabel": "Créer ou éditer un Reservation",
+        "notFound": "Aucun Reservation trouvé"
+      },
+      "created": "Un nouveau Reservation a été créé avec l'identifiant {{ param }}",
+      "updated": "Le Reservation avec l'identifiant {{ param }} a été mis à jour",
+      "deleted": "Le Reservation avec l'identifiant {{ param }} a été supprimé",
+      "delete": {
+        "question": "Êtes-vous certain de vouloir supprimer le Reservation {{ id }} ?"
+      },
+      "detail": {
+        "title": "Reservation"
+      },
+      "id": "ID",
+      "jour": "Jour",
+      "email": "Email",
+      "dateCreation": "Date Creation",
+      "salle": "Salle",
+      "utilisateur": "Utilisateur",
+      "help": {
+        "jour": "Jour réservé",
+        "email": "Email saisi : doit correspondre à l'email d'un utilisateur existant",
+        "dateCreation": "Horodatage de la réservation"
+      }
+    }
+  }
+}

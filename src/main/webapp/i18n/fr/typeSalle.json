@@ -1,0 +1,11 @@
+{
+  "esmtReservationApp": {
+    "TypeSalle": {
+      "null": "",
+      "COURS": "COURS",
+      "TP": "TP",
+      "AMPHI": "AMPHI",
+      "REUNION": "REUNION"
+    }
+  }
+}

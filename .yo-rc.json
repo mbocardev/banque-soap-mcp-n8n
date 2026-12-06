@@ -1,0 +1,36 @@
+{
+  "generator-jhipster": {
+    "applicationType": "monolith",
+    "authenticationType": "jwt",
+    "baseName": "esmtReservation",
+    "buildTool": "maven",
+    "cacheProvider": "no",
+    "clientFramework": "angular",
+    "clientTheme": "none",
+    "creationTimestamp": 1792774690299,
+    "databaseType": "sql",
+    "defaultCommand": "app",
+    "devDatabaseType": "h2Disk",
+    "enableHibernateCache": null,
+    "enableTranslation": true,
+    "entities": ["Salle", "Reservation"],
+    "feignClient": null,
+    "jhipsterVersion": "9.4.0",
+    "jwtSecretKey": "M2E3YTBiYTMwZmY2MjIyNDFkYjg4ZmU0ZDJmNmI1MWJiYWJlOWMwZWUzNGJjY2ZhYjBjM2I3MDM1OWZjN2I5ZjQ2NGRiZDVkYzMwNjhlOGRiNWRiNTFkNTlmMDg0OGI2YmY1NWJiMTBlZGEzYzc2ZmU0MzdhMWZjYjE5MDYyYTc=",
+    "languages": ["fr", "en"],
+    "lastLiquibaseTimestamp": 1792775423000,
+    "microfrontend": null,
+    "nativeLanguage": "fr",
+    "packageName": "sn.esmt.reservation",
+    "prodDatabaseType": "postgresql",
+    "promptValues": {
+      "nativeLanguage": "en"
+    },
+    "reactive": false,
+    "serverPort": "8080",
+    "serviceDiscoveryType": null,
+    "syncUserWithIdp": null,
+    "testFrameworks": [],
+    "withAdminUi": true
+  }
+}

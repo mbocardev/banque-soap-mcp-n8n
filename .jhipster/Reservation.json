@@ -1,0 +1,54 @@
+{
+  "annotations": {
+    "changelogDate": "20261023171023"
+  },
+  "applications": ["esmtReservation"],
+  "documentation": "Détail d'une réservation : le jour et la personne qui a réservé",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "documentation": "Jour réservé",
+      "fieldName": "jour",
+      "fieldType": "LocalDate",
+      "fieldValidateRules": ["required"]
+    },
+    {
+      "documentation": "Email saisi : doit correspondre à l'email d'un utilisateur existant",
+      "fieldName": "email",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "pattern"],
+      "fieldValidateRulesPattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$"
+    },
+    {
+      "documentation": "Horodatage de la réservation",
+      "fieldName": "dateCreation",
+      "fieldType": "Instant"
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "Reservation",
+  "pagination": "infinite-scroll",
+  "relationships": [
+    {
+      "documentation": "Salle concernée par la réservation",
+      "otherEntityField": "code",
+      "otherEntityName": "salle",
+      "otherEntityRelationshipName": "reservations",
+      "relationshipName": "salle",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipValidateRules": "required"
+    },
+    {
+      "documentation": "Personne qui a réservé (résolue à partir de l'email)",
+      "otherEntityField": "login",
+      "otherEntityName": "user",
+      "relationshipName": "utilisateur",
+      "relationshipSide": "left",
+      "relationshipType": "many-to-one",
+      "relationshipWithBuiltInEntity": true
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}

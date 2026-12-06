@@ -1,0 +1,3 @@
+org.springframework.test.context.ContextCustomizerFactory = \
+    sn.esmt.m2isi.config.SqlTestContainersSpringContextCustomizerFactory,sn.esmt.reservation.config.\
+    SqlTestContainersSpringContextCustomizerFactory

@@ -1,0 +1,141 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2 id="jhi-salle-heading" data-cy="SalleCreateUpdateHeading" jhiTranslate="esmtReservationApp.salle.home.createOrEditLabel">
+        Créer ou éditer un Salle
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let codeRef = editForm.get('code')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_code" jhiTranslate="esmtReservationApp.salle.code">Code</label>
+          <input type="text" class="form-control" name="code" id="field_code" data-cy="code" formControlName="code" />
+          @if (codeRef.invalid && (codeRef.dirty || codeRef.touched)) {
+            <div>
+              @if (codeRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+              @if (codeRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '20' }"
+                  >Ce champ doit faire au maximum 20 caractères.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let nomRef = editForm.get('nom')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_nom" jhiTranslate="esmtReservationApp.salle.nom">Nom</label>
+          <input type="text" class="form-control" name="nom" id="field_nom" data-cy="nom" formControlName="nom" />
+          @if (nomRef.invalid && (nomRef.dirty || nomRef.touched)) {
+            <div>
+              @if (nomRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+              @if (nomRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '100' }"
+                  >Ce champ doit faire au maximum 100 caractères.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let batimentRef = editForm.get('batiment')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_batiment" jhiTranslate="esmtReservationApp.salle.batiment">Batiment</label>
+          <input type="text" class="form-control" name="batiment" id="field_batiment" data-cy="batiment" formControlName="batiment" />
+          @if (batimentRef.invalid && (batimentRef.dirty || batimentRef.touched)) {
+            <div>
+              @if (batimentRef.errors?.maxlength) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.maxlength" [translateValues]="{ max: '50' }"
+                  >Ce champ doit faire au maximum 50 caractères.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        @let capaciteRef = editForm.get('capacite')!;
+        <div class="mb-3">
+          <label class="form-label" for="field_capacite" jhiTranslate="esmtReservationApp.salle.capacite">Capacite</label>
+          <input type="number" class="form-control" name="capacite" id="field_capacite" data-cy="capacite" formControlName="capacite" />
+          @if (capaciteRef.invalid && (capaciteRef.dirty || capaciteRef.touched)) {
+            <div>
+              @if (capaciteRef.errors?.min) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.min" [translateValues]="{ min: '1' }"
+                  >Ce champ doit être supérieur à 1.</small
+                >
+              }
+              <small class="form-text text-danger" [hidden]="!capaciteRef.errors?.number" jhiTranslate="entity.validation.number"
+                >Ce champ doit être un nombre.</small
+              >
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_type" jhiTranslate="esmtReservationApp.salle.type">Type</label>
+          <select class="form-select" name="type" formControlName="type" id="field_type" data-cy="type">
+            <option [ngValue]="null">{{ 'esmtReservationApp.TypeSalle.null' | translate }}</option>
+            @for (typeSalle of typeSalleValues; track $index) {
+              <option [value]="typeSalle">{{ 'esmtReservationApp.TypeSalle.' + typeSalle | translate }}</option>
+            }
+          </select>
+        </div>
+
+        @let reserveeRef = editForm.get('reservee')!;
+        <div class="mb-3 form-check">
+          <input
+            type="checkbox"
+            class="form-check-input"
+            name="reservee"
+            id="field_reservee"
+            data-cy="reservee"
+            formControlName="reservee"
+          />
+          <label
+            class="form-check-label"
+            for="field_reservee"
+            [ngbTooltip]="'esmtReservationApp.salle.help.reservee' | translate"
+            jhiTranslate="esmtReservationApp.salle.reservee"
+            >Reservee</label
+          >
+          @if (reserveeRef.invalid && (reserveeRef.dirty || reserveeRef.touched)) {
+            <div>
+              @if (reserveeRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Annuler</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Sauvegarder</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

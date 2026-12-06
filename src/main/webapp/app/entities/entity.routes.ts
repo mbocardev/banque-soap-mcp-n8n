@@ -1,0 +1,27 @@
+import { Routes } from '@angular/router';
+
+const routes: Routes = [
+  {
+    path: 'user-management',
+    title: 'userManagement.home.title',
+    loadChildren: () => import('./admin/user-management/user-management.routes'),
+  },
+  {
+    path: 'authority',
+    title: 'esmtReservationApp.adminAuthority.home.title',
+    loadChildren: () => import('./admin/authority/authority.routes'),
+  },
+  {
+    path: 'salle',
+    title: 'esmtReservationApp.salle.home.title',
+    loadChildren: () => import('./salle/salle.routes'),
+  },
+  {
+    path: 'reservation',
+    title: 'esmtReservationApp.reservation.home.title',
+    loadChildren: () => import('./reservation/reservation.routes'),
+  },
+  // jhipster-needle-add-entity-route - JHipster will add entity modules routes here
+];
+
+export default routes;

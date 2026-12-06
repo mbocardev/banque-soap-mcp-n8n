@@ -1,0 +1,6 @@
+id;code;nom;batiment;capacite;type;reservee
+1;S1;Salle TP;Batiment A;56;AMPHI;false
+2;S2;Salle de cours;Batiment B;30;TP;true
+3;S3;Salle informatique;Batiment C;45;REUNION;true
+4;S4;Laboratoire;Batiment D;20;TP;true
+5;S5 ;Salle de Réunion;Batiment E;100;REUNION;false

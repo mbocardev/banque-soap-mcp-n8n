@@ -1,0 +1,152 @@
+<div class="d-flex justify-content-center">
+  <div class="col-8">
+    <form name="editForm" novalidate (ngSubmit)="save()" [formGroup]="editForm">
+      <h2
+        id="jhi-reservation-heading"
+        data-cy="ReservationCreateUpdateHeading"
+        jhiTranslate="esmtReservationApp.reservation.home.createOrEditLabel"
+      >
+        Créer ou éditer un Reservation
+      </h2>
+
+      <div>
+        <jhi-alert-error />
+
+        @if (editForm.controls.id.value !== null) {
+          <div class="mb-3">
+            <label class="form-label" for="field_id" jhiTranslate="global.field.id">ID</label>
+            <input type="number" class="form-control" name="id" id="field_id" data-cy="id" formControlName="id" [readonly]="true" />
+          </div>
+        }
+
+        @let jourRef = editForm.get('jour')!;
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_jour"
+            [ngbTooltip]="'esmtReservationApp.reservation.help.jour' | translate"
+            jhiTranslate="esmtReservationApp.reservation.jour"
+            >Jour</label
+          >
+          <div class="input-group">
+            <input
+              id="field_jour"
+              data-cy="jour"
+              type="text"
+              class="form-control"
+              name="jour"
+              ngbDatepicker
+              #jourDp="ngbDatepicker"
+              formControlName="jour"
+            />
+            <button type="button" class="btn btn-secondary" (click)="jourDp.toggle()"><fa-icon icon="calendar-alt" /></button>
+          </div>
+          @if (jourRef.invalid && (jourRef.dirty || jourRef.touched)) {
+            <div>
+              @if (jourRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+            </div>
+          }
+        </div>
+
+        @let emailRef = editForm.get('email')!;
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_email"
+            [ngbTooltip]="'esmtReservationApp.reservation.help.email' | translate"
+            jhiTranslate="esmtReservationApp.reservation.email"
+            >Email</label
+          >
+          <input type="text" class="form-control" name="email" id="field_email" data-cy="email" formControlName="email" />
+          @if (emailRef.invalid && (emailRef.dirty || emailRef.touched)) {
+            <div>
+              @if (emailRef.errors?.required) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+              }
+              @if (emailRef.errors?.pattern) {
+                <small class="form-text text-danger" jhiTranslate="entity.validation.pattern" [translateValues]="{ pattern: 'Email' }"
+                  >Ce champ doit suivre l&apos;expression régulière Email.</small
+                >
+              }
+            </div>
+          }
+        </div>
+
+        <div class="mb-3">
+          <label
+            class="form-label"
+            for="field_dateCreation"
+            [ngbTooltip]="'esmtReservationApp.reservation.help.dateCreation' | translate"
+            jhiTranslate="esmtReservationApp.reservation.dateCreation"
+            >Date Creation</label
+          >
+          <div class="d-flex">
+            <input
+              id="field_dateCreation"
+              data-cy="dateCreation"
+              type="datetime-local"
+              class="form-control"
+              name="dateCreation"
+              formControlName="dateCreation"
+              placeholder="YYYY-MM-DD HH:mm"
+            />
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label" for="field_salle" jhiTranslate="esmtReservationApp.reservation.salle">Salle</label>
+          <select class="form-select" id="field_salle" data-cy="salle" name="salle" formControlName="salle" [compareWith]="compareSalle">
+            @if (editForm.get(['salle'])!.value === null) {
+              <option [ngValue]="null" selected></option>
+            }
+            @for (salleOption of sallesSharedCollection(); track $index) {
+              <option [ngValue]="salleOption">{{ salleOption.code }}</option>
+            }
+          </select>
+        </div>
+        @if (editForm.get(['salle'])!.invalid && (editForm.get(['salle'])!.dirty || editForm.get(['salle'])!.touched)) {
+          <div>
+            @if (editForm.get(['salle'])?.errors?.required) {
+              <small class="form-text text-danger" jhiTranslate="entity.validation.required">Ce champ est obligatoire.</small>
+            }
+          </div>
+        }
+
+        <div class="mb-3">
+          <label class="form-label" for="field_utilisateur" jhiTranslate="esmtReservationApp.reservation.utilisateur">Utilisateur</label>
+          <select
+            class="form-select"
+            id="field_utilisateur"
+            data-cy="utilisateur"
+            name="utilisateur"
+            formControlName="utilisateur"
+            [compareWith]="compareUser"
+          >
+            <option [ngValue]="null"></option>
+            @for (userOption of usersSharedCollection(); track $index) {
+              <option [ngValue]="userOption">{{ userOption.login }}</option>
+            }
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <button type="button" id="cancel-save" data-cy="entityCreateCancelButton" class="btn btn-secondary" (click)="previousState()">
+          <fa-icon icon="ban" />&nbsp;<span jhiTranslate="entity.action.cancel">Annuler</span>
+        </button>
+
+        <button
+          type="submit"
+          id="save-entity"
+          data-cy="entityCreateSaveButton"
+          [disabled]="editForm.invalid || isSaving()"
+          class="btn btn-primary"
+        >
+          <fa-icon icon="save" />&nbsp;<span jhiTranslate="entity.action.save">Sauvegarder</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

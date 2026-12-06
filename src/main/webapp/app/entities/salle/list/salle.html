@@ -1,0 +1,140 @@
+<div>
+  <h2 id="page-heading" data-cy="SalleHeading">
+    <span jhiTranslate="esmtReservationApp.salle.home.title">Salles</span>
+
+    <div class="d-flex justify-content-end">
+      <button class="btn btn-info me-2" (click)="load()" [disabled]="isLoading()">
+        <fa-icon icon="sync" [animation]="isLoading() ? 'spin' : undefined" />
+        <span jhiTranslate="esmtReservationApp.salle.home.refreshListLabel">Actualiser la liste</span>
+      </button>
+
+      <button
+        id="jh-create-entity"
+        data-cy="entityCreateButton"
+        class="btn btn-primary jh-create-entity create-salle"
+        [routerLink]="['/salle/new']"
+      >
+        <fa-icon icon="plus" />
+        <span jhiTranslate="esmtReservationApp.salle.home.createLabel">Créer un nouveau Salle</span>
+      </button>
+    </div>
+  </h2>
+
+  <jhi-alert-error />
+
+  <jhi-alert />
+
+  <jhi-filter [filters]="filters" />
+
+  @if (salles().length === 0) {
+    <div class="alert alert-warning" id="no-result">
+      <span jhiTranslate="esmtReservationApp.salle.home.notFound">Aucun Salle trouvé</span>
+    </div>
+  } @else {
+    <div class="table-responsive table-entities" id="entities">
+      <table class="table table-striped" aria-describedby="page-heading">
+        <thead>
+          <tr jhiSort [(sortState)]="sortState" (sortChange)="navigateToWithComponentValues($event)">
+            <th scope="col" jhiSortBy="id">
+              <div class="d-flex">
+                <span jhiTranslate="global.field.id">ID</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="code">
+              <div class="d-flex">
+                <span jhiTranslate="esmtReservationApp.salle.code">Code</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="nom">
+              <div class="d-flex">
+                <span jhiTranslate="esmtReservationApp.salle.nom">Nom</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="batiment">
+              <div class="d-flex">
+                <span jhiTranslate="esmtReservationApp.salle.batiment">Batiment</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="capacite">
+              <div class="d-flex">
+                <span jhiTranslate="esmtReservationApp.salle.capacite">Capacite</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="type">
+              <div class="d-flex">
+                <span jhiTranslate="esmtReservationApp.salle.type">Type</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col" jhiSortBy="reservee">
+              <div class="d-flex">
+                <span jhiTranslate="esmtReservationApp.salle.reservee">Reservee</span>
+                <fa-icon class="p-1" icon="sort" />
+              </div>
+            </th>
+            <th scope="col"></th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (salle of salles(); track trackId(salle)) {
+            <tr data-cy="entityTable">
+              <td>
+                <a [routerLink]="['/salle', salle.id, 'view']">{{ salle.id }}</a>
+              </td>
+              <td>{{ salle.code }}</td>
+              <td>{{ salle.nom }}</td>
+              <td>{{ salle.batiment }}</td>
+              <td>{{ salle.capacite }}</td>
+              <td [jhiTranslate]="'esmtReservationApp.TypeSalle.' + (salle.type ?? 'null')">
+                {{ { null: '', COURS: 'COURS', TP: 'TP', AMPHI: 'AMPHI', REUNION: 'REUNION' }[salle.type ?? 'null'] }}
+              </td>
+              <td>{{ salle.reservee }}</td>
+              <td class="text-end">
+                <div class="btn-group">
+                  <a [routerLink]="['/salle', salle.id, 'view']" class="btn btn-info btn-sm" data-cy="entityDetailsButton">
+                    <fa-icon icon="eye" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.view">Voir</span>
+                  </a>
+
+                  <a [routerLink]="['/salle', salle.id, 'edit']" class="btn btn-primary btn-sm" data-cy="entityEditButton">
+                    <fa-icon icon="pencil-alt" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.edit">Editer</span>
+                  </a>
+
+                  <button type="button" (click)="delete(salle)" class="btn btn-danger btn-sm" data-cy="entityDeleteButton">
+                    <fa-icon icon="times" />
+                    <span class="d-none d-md-inline" jhiTranslate="entity.action.delete">Supprimer</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  @if (salles().length > 0) {
+    <div>
+      <div class="d-flex justify-content-center">
+        <jhi-item-count [params]="{ page: page(), totalItems: totalItems(), itemsPerPage: itemsPerPage() }" />
+      </div>
+
+      <div class="d-flex justify-content-center">
+        <ngb-pagination
+          [collectionSize]="totalItems()"
+          [page]="page()"
+          [pageSize]="itemsPerPage()"
+          [maxSize]="5"
+          [rotate]="true"
+          [boundaryLinks]="true"
+          (pageChange)="navigateToPage($event)"
+        />
+      </div>
+    </div>
+  }
+</div>

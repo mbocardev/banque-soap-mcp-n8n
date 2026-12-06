@@ -1,0 +1,33 @@
+{
+  "esmtReservationApp": {
+    "salle": {
+      "home": {
+        "title": "Salles",
+        "refreshListLabel": "Refresh list",
+        "createLabel": "Create a new Salle",
+        "createOrEditLabel": "Create or edit a Salle",
+        "notFound": "No Salles found"
+      },
+      "created": "A new Salle is created with identifier {{ param }}",
+      "updated": "A Salle is updated with identifier {{ param }}",
+      "deleted": "A Salle is deleted with identifier {{ param }}",
+      "delete": {
+        "question": "Are you sure you want to delete Salle {{ id }}?"
+      },
+      "detail": {
+        "title": "Salle"
+      },
+      "id": "ID",
+      "code": "Code",
+      "nom": "Nom",
+      "batiment": "Batiment",
+      "capacite": "Capacite",
+      "type": "Type",
+      "reservee": "Reservee",
+      "reservations": "Reservations",
+      "help": {
+        "reservee": "Statut piloté par le bouton toggle Réservé / Non réservé"
+      }
+    }
+  }
+}

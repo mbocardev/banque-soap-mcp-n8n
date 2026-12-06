@@ -1,0 +1,60 @@
+{
+  "annotations": {
+    "changelogDate": "20261023171022"
+  },
+  "applications": ["esmtReservation"],
+  "documentation": "Salle de classe de l'ESMT",
+  "dto": "mapstruct",
+  "fields": [
+    {
+      "fieldName": "code",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "unique", "maxlength"],
+      "fieldValidateRulesMaxlength": "20"
+    },
+    {
+      "fieldName": "nom",
+      "fieldType": "String",
+      "fieldValidateRules": ["required", "maxlength"],
+      "fieldValidateRulesMaxlength": "100"
+    },
+    {
+      "fieldName": "batiment",
+      "fieldType": "String",
+      "fieldValidateRules": ["maxlength"],
+      "fieldValidateRulesMaxlength": "50"
+    },
+    {
+      "fieldName": "capacite",
+      "fieldType": "Integer",
+      "fieldValidateRules": ["min"],
+      "fieldValidateRulesMin": "1"
+    },
+    {
+      "fieldName": "type",
+      "fieldType": "TypeSalle",
+      "fieldTypeDocumentation": "Type de salle",
+      "fieldValues": "COURS,TP,AMPHI,REUNION"
+    },
+    {
+      "documentation": "Statut piloté par le bouton toggle Réservé / Non réservé",
+      "fieldName": "reservee",
+      "fieldType": "Boolean",
+      "fieldValidateRules": ["required"]
+    }
+  ],
+  "jpaMetamodelFiltering": true,
+  "name": "Salle",
+  "pagination": "pagination",
+  "relationships": [
+    {
+      "otherEntityName": "reservation",
+      "otherEntityRelationshipName": "salle",
+      "relationshipName": "reservations",
+      "relationshipSide": "right",
+      "relationshipType": "one-to-many"
+    }
+  ],
+  "searchEngine": "no",
+  "service": "serviceImpl"
+}
